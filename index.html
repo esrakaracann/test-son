@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>BİLSEM 2. Sınıf Süreli Deneme Sınavı</title>
+<meta name="claude:search" content="2. sınıf için BİLSEM tablet sınavına hazırlık denemesi. Parça bütün, analoji, matris, benzerlik farklılık, ilgili ilgisiz, dönen şekiller ve desen tamamlama konularında 49 şekilli soru, her soru 1 dakika süreli olarak dokunarak çözülür.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#eef4fb;--card:#fff;--ink:#17325c;--line:#c5d5ea;--ok:#15865a;--no:#c43d4b;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c30;--card:#f4f7fc;--ink:#e8f0ff;--line:#8ea6c8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101c30;--card:#f4f7fc;--ink:#e8f0ff;--line:#8ea6c8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px "Trebuchet MS",sans-serif}
+main{max-width:640px;margin:auto;padding:16px;text-align:center}
+h1{font-size:1.25rem;margin:8px 0}h2{font-size:1.15rem}
+.bar{height:10px;background:var(--line);border-radius:9px}.bar i{display:block;height:100%;background:#f2a81d;border-radius:9px}
+.q{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:90px;color:var(--ink)}
+.t{background:#fff;color:#17325c;border:2px solid #c5d5ea;border-radius:10px;width:72px;height:72px;display:grid;place-items:center}
+.t svg{width:100%;height:100%}.m{display:grid;grid-template-columns:repeat(3,80px);gap:5px}.m .t{width:80px;height:80px}
+.big{width:170px;height:170px}.half{width:65px;height:130px}
+.o{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px auto;max-width:360px}
+button{font:inherit;cursor:pointer;border:3px solid #c5d5ea;border-radius:16px;background:#fff;color:#17325c;padding:8px}
+.o button{height:130px;display:grid;place-items:center}.o svg{width:105px;height:105px}
+button.ok{border-color:var(--ok);background:#dcf5e9}button.no{border-color:var(--no);background:#fde3e6}
+button:focus-visible{outline:4px solid #f2a81d}
+.tm{font-size:1.6rem;font-weight:bold;margin:8px}.tm.az{color:var(--no)}.o button.sec{border-color:#f2a81d;background:#fff1cc;box-shadow:0 0 0 4px #f2a81d}.n:disabled{opacity:.45}.rv{border-top:2px solid var(--line);padding:10px}.n{padding:12px 26px;margin:4px}
+</style></head><body><main id="app"></main>
+<script>
+let seed=4511;const rnd=n=>{seed=(seed*16807)%2147483647;return seed%n};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const C=['#e0475b','#2878d0','#22a06b','#f2a81d','#8b55c7'],CN=['kırmızı','mavi','yeşil','sarı','mor'];
+const P={kare:'M18 18H82V82H18Z',ucgen:'M50 14L86 82H14Z',yildiz:'M50 10L60 38H90L66 56L75 86L50 68L25 86L34 56L10 38H40Z',eskenar:'M50 8L78 50L50 92L22 50Z',arti:'M37 12H63V37H88V63H63V88H37V63H12V37H37Z',daire:'M50 14A36 36 0 1 1 49.9 14Z',ok:'M50 8L80 40H62V90H38V40H20Z',el:'M22 12H44V66H82V88H22Z',bayrak:'M24 92V8L82 28L36 46V92Z'};
+const svg=(b,v='0 0 100 100')=>`<svg viewBox="${v}">${b}</svg>`;
+const one=(s,c,f=1,k=1,r=0)=>`<path d="${P[s]}" fill="${f?C[c]:'none'}" stroke="${C[c]}" stroke-width="${6/k}" transform="translate(50 50) rotate(${r}) scale(${k}) translate(-50 -50)"/>`;
+const POS={1:[[50,50]],2:[[28,50],[72,50]],3:[[50,27],[27,72],[73,72]],4:[[28,28],[72,28],[28,72],[72,72]]};
+const draw=o=>{const{s,c,f=1,k=1,r=0,n=1,i}=o;if(n>1)return svg(POS[n].map(([x,y])=>`<g transform="translate(${x-20} ${y-20}) scale(.4)">${one(s,c,f,1,r)}</g>`).join(''));return svg(one(s,c,f,k,r)+(i?one(i,3,1,.35):''))};
+const T=h=>`<div class="t">${h}</div>`,Q='<b style="font-size:2rem">?</b>';
+function opts(ans,cands){const u=[ans];for(const x of mix(cands))if(u.length<4&&!u.includes(x))u.push(x);const m=mix(u);return{o:m,a:m.indexOf(ans)}}
+const list=[];const add=(t,p,q,ans,c,why)=>list.push({t,p,q,why,...opts(ans,c)});
+const S=['kare','ucgen','yildiz','eskenar','arti','daire'];
+// 1 Parça bütün
+const grid=(g,w,h=w)=>svg(g.map((c,i)=>`<rect x="${i%w*20}" y="${(i/w|0)*20}" width="20" height="20" fill="${c<0?'#fff':C[c]}" stroke="#17325c"/>`).join(''),`-1 -1 ${w*20+2} ${h*20+2}`);
+const sec=(set,c)=>svg('<circle cx="50" cy="50" r="42" fill="none" stroke="#c5d5ea" stroke-dasharray="4"/>'+set.map(k=>{const p=a=>`${50+42*Math.sin(a*Math.PI/4)} ${50-42*Math.cos(a*Math.PI/4)}`;return `<path d="M50 50L${p(k)}A42 42 0 0 1 ${p(k+1)}Z" fill="${C[c]}" stroke="#17325c"/>`}).join(''));
+const run=(s,m)=>[...Array(m)].map((_,k)=>(s+k)%8);
+[[0,2],[4,2],[2,4]].forEach(([s,m],n)=>add('Parça – Bütün','Daireyi hangi parça tamamlar?',`<div class="big">${sec(run(s+m,8-m),n+1)}</div>`,sec(run(s,m),n+1),[0,2,4,6].filter(v=>v!==s).map(v=>sec(run(v,m),n+1)),'Parça, dairenin boş kalan yerine uymalı.'));
+['daire','kare','ucgen','yildiz'].forEach((s,n)=>{const yarim=x=>`<div class="half">${svg(one(s,n),x+' 0 50 100')}</div>`;
+add('Parça – Bütün','Bu iki parça birleşince hangi şekil olur?',yarim(0)+'<b>+</b>'+yarim(50),draw({s,c:n}),['daire','kare','ucgen','yildiz','eskenar'].filter(v=>v!==s).map(v=>draw({s:v,c:n})),'İki yarımı yan yana getirince bütün şekil oluşur.')});
+// 2 Analoji
+const e=x=>svg(`<text x="50" y="54" font-size="66" text-anchor="middle" dominant-baseline="middle">${x}</text>`);
+[['🐝','🍯','🐄','🥛',['🍎','🍞','🐟'],'Arı bal verir, inek süt verir.'],['🐔','🥚','🌳','🍎',['🚗','🧦','🐶'],'Tavuktan yumurta, ağaçtan elma alırız.'],['✋','🧤','🦶','🧦',['🧢','👓','👔'],'Eldiven ele, çorap ayağa giyilir.'],['👁️','👓','👂','🎧',['👟','🧢','🥄'],'Gözlük göze, kulaklık kulağa takılır.'],['🚗','🛣️','🚢','🌊',['☁️','🏠','🌵'],'Araba yolda, gemi denizde gider.'],['☀️','🕶️','🌧️','☂️',['🩳','🍦','⚽'],'Güneşte güneş gözlüğü, yağmurda şemsiye kullanılır.'],['🐦','✈️','🐟','🚢',['🚲','🚌','🚜'],'Uçak kuş gibi havada, gemi balık gibi suda gider.']].forEach(([a,b,c,d,w,why])=>add('Analoji','İlk ikili gibi olsun: ? yerine ne gelir?',T(e(a))+'➜'+T(e(b))+'<span style="width:100%"></span>'+T(e(c))+'➜'+T(Q),e(d),w.map(e),why));
+// 3 Matris
+const dots=(n,c)=>svg([...Array(n)].map((_,i)=>`<circle cx="${22+i%3*28}" cy="${n>3?33+(i/3|0)*34:50}" r="11" fill="${C[c]}"/>`).join(''));
+const tab=(cells,w=3)=>`<div class="m" style="grid-template-columns:repeat(${w},80px)">${cells.map(T).join('')}</div>`;
+[[[1,2],[3,1],[2,2]],[[2,3],[1,1],[1,3]],[[4,1],[2,1],[3,3]],[[1,4],[3,2],[2,1]]].forEach((r,n)=>{const d=r[2][0]+r[2][1];add('Matris','Her satırda ilk iki kutu toplanır. ? yerine ne gelir?',tab(r.flatMap(([a,b],y)=>[dots(a,n),dots(b,n),y<2?dots(a+b,n):Q])),dots(d,n),[1,2,3,4,5,6].map(v=>dots(v,n)),'Üçüncü kutudaki nokta sayısı ilk iki kutunun toplamıdır.')});
+[[['kare','daire'],['yildiz','ucgen']],[['eskenar','kare'],['ucgen','arti']],[['daire','yildiz'],['arti','eskenar']]].forEach(([o,inn],n)=>{const f=(a,b)=>draw({s:a,c:n,i:b});add('Matris','Satırdaki dış şekil ile sütundaki iç şekil birleşiyor. ? yerine ne gelir?',tab([svg(''),draw({s:inn[0],c:3,k:.35}),draw({s:inn[1],c:3,k:.35}),draw({s:o[0],c:n}),f(o[0],inn[0]),f(o[0],inn[1]),draw({s:o[1],c:n}),f(o[1],inn[0]),Q]),f(o[1],inn[1]),[f(o[1],inn[0]),f(o[0],inn[1]),f(inn[1],o[1]),f(o[0],inn[0])],'Dış şekil soldan, iç şekil yukarıdan alınır.')});
+// 4 Benzerlik farklılık
+[['daire','yildiz',1,3],['kare','daire',2,0],['ucgen','kare',4,3],['eskenar','arti',0,1]].forEach(([s,i,c,c2])=>{const f=(s,i,c,c2)=>svg(one(s,c)+one(i,c2,1,.38));
+add('Benzerlik – Farklılık','Örnekle tamamen aynı olan hangisi?',T(f(s,i,c,c2)),f(s,i,c,c2),[f(s,i,c2,c),f(s,i==='daire'?'kare':'daire',c,c2),f(s==='kare'?'daire':'kare',i,c,c2),f(s,i,(c+1)%5===c2?(c+2)%5:(c+1)%5,c2)],'Dış şekil, iç şekil ve renklerin hepsi aynı olmalı.')});
+const poli=(n,c)=>svg(`<path d="M${[...Array(n)].map((_,i)=>{const a=2*Math.PI*i/n+(n===4?Math.PI/4:0);return `${50+40*Math.sin(a)} ${50-40*Math.cos(a)}`}).join('L')}Z" fill="${C[c]}"/>`);
+[[3,0],[5,2],[6,4]].forEach(([n,c])=>add('Benzerlik – Farklılık','Köşe sayısı örnekle aynı olan hangisi?',T(poli(n,c)),poli(n,(c+1)%5),[3,4,5,6,8].filter(v=>v!==n).map(v=>poli(v,c)),`Örneğin ${n} köşesi var. Renk değil, köşe sayısı önemli.`));
+// 5 İlgili ilgisiz
+[['🔒','🔑',['🍌','🎈','🧦'],'Kilit anahtarla açılır.'],['🎣','🐟',['🐘','📘','🚲'],'Olta ile balık tutulur.'],['🐶','🦴',['✏️','🧢','🎸'],'Köpek kemik kemirir.'],['🕷️','🕸️',['🏠','🚗','🥄'],'Örümcek ağ örer.'],['🐒','🍌',['🍕','🧀','🍭'],'Maymun muz yer.'],['👩‍🚒','🚒',['🚜','🚕','🚂'],'İtfaiyeci itfaiye aracını kullanır.'],['⚽','🥅',['🛏️','🍳','📺'],'Top kaleye atılır.']].forEach(([a,b,w,why])=>add('İlgili – İlgisiz','Bununla en çok ilgili olan hangisi?',T(e(a)),e(b),w.map(e),why));
+// 6 Dönen şekiller
+const XY=[[18,18],[50,18],[82,18],[82,50],[82,82],[50,82],[18,82],[18,50]];
+const kutu=(a,b)=>svg(`<rect x="3" y="3" width="94" height="94" fill="none" stroke="#17325c" stroke-width="3"/><circle cx="${XY[a][0]}" cy="${XY[a][1]}" r="12" fill="${C[0]}"/>`+(b==null?'':`<rect x="${XY[b][0]-10}" y="${XY[b][1]-10}" width="20" height="20" fill="${C[1]}"/>`));
+const md=v=>((v%8)+8)%8;
+[[0,1],[1,2],[6,-1],[0,1,1,-1],[2,3],[1,-1,2,1],[3,1,4,-1]].forEach(([a,s,b,t])=>{const at=k=>kutu(md(a+s*k),b==null?null:md(b+t*k)),x=md(a+4*s),y=b==null?null:md(b+4*t);
+add('Dönen Şekiller','Şekiller kutuda dönüyor. Sırada hangisi gelmeli?',[0,1,2,3].map(k=>T(at(k))).join('')+T(Q),at(4),[1,2,4,6,7].filter(v=>md(x+v)!==y).map(v=>kutu(md(x+v),y)).concat(y==null?[]:[2,4,6].filter(v=>md(y+v)!==x).map(v=>kutu(x,md(y+v)))),'Her şeklin her adımda kaç yer ilerlediğini say.')});
+// 7 Desen tamamlama
+for(let n=0;n<4;n++){const g=[...Array(8)].map(()=>rnd(2)?n:-1);g[0]=n;g[1]=-1;g[6]=-1;g[7]=(n+1)%5;
+const flip=a=>[0,1,2,3].flatMap(y=>[a[2*y+1],a[2*y]]),ters=a=>[3,2,1,0].flatMap(y=>[a[2*y],a[2*y+1]]),half=a=>grid(a,2,4),m=flip(g),x=[...m];x[3]=x[3]<0?n:-1;
+add('Desen Tamamlama','Şekil ortadaki çizgiye göre simetrik olsun. Sağ yarı hangisi?',`<div class="half">${half(g)}</div><b style="font-size:5rem">¦</b>${T(Q)}`,half(m),[half(g),half(ters(m)),half(x),half(ters(g))],'Sağ yarı, sol yarının aynadaki görüntüsüdür.')}
+[[['kare',0],['daire',1],['ucgen',2]],[['yildiz',3],['yildiz',4],['arti',0],['arti',1]],[['ucgen',1],['ucgen',1],['eskenar',3]]].forEach((u,n)=>{const d=([s,c])=>draw({s,c}),hole=[4,5,6][n],seq=[...Array(8)].map((_,i)=>u[i%u.length]),[s,c]=seq[hole];
+add('Desen Tamamlama','Örüntüde ? yerine hangisi gelmeli?',seq.map((v,i)=>T(i===hole?Q:d(v))).join(''),d([s,c]),[...u.map(d),d([s,(c+2)%5]),d(['daire',c]),d(['kare',c])],'Tekrar eden grubu bul.')});
+// Sınav
+const app=document.getElementById('app'),SURE=60;let i=0,sel=null,end=0,tick=0,res=[];
+function menu(){app.innerHTML=`<h1>BİLSEM 2. Sınıf Süreli Deneme Sınavı</h1><p>49 soru. Her soru için 1 dakika.</p><p>Bir seçeneğe dokun, sonra “Sonraki soru” düğmesine bas. Süre biterse sınav kendiliğinden sıradaki soruya geçer. Doğru cevaplar sınav sonunda görünür.</p><button class="n" id="go">Sınavı başlat</button>`;document.getElementById('go').onclick=()=>{i=0;res=[];show()}}
+function show(){const x=list[i];sel=null;app.innerHTML=`<div class="bar"><i style="width:${(i+1)/list.length*100}%"></i></div><p>Soru ${i+1} / ${list.length} · ${x.t}</p><div class="tm" id="tm" role="timer"></div><h2>${x.p}</h2><div class="q">${x.q}</div><div class="o">${x.o.map((o,j)=>`<button aria-label="Seçenek ${j+1}" aria-pressed="false">${o}</button>`).join('')}</div><button class="n" id="nx" disabled>${i<list.length-1?'Sonraki soru':'Sınavı bitir'}</button>`;
+const b=[...app.querySelectorAll('.o button')],nx=document.getElementById('nx');b.forEach((e,j)=>e.onclick=()=>{sel=j;b.forEach(z=>{z.classList.toggle('sec',z===e);z.setAttribute('aria-pressed',z===e)});nx.disabled=false});nx.onclick=next;
+end=Date.now()+SURE*1000;clearInterval(tick);tick=setInterval(clock,250);clock();scrollTo(0,0)}
+function clock(){const s=Math.max(0,Math.ceil((end-Date.now())/1000)),t=document.getElementById('tm');t.textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;t.classList.toggle('az',s<=10);if(!s)next()}
+function next(){clearInterval(tick);res.push({sel,sn:Math.min(SURE,Math.round((Date.now()-(end-SURE*1000))/1000))});if(++i<list.length)show();else sonuc()}
+function sonuc(){const by={};let d=0,bos=0,sn=0,rv='';list.forEach((x,k)=>{const r=res[k],ok=r.sel===x.a;by[x.t]=by[x.t]||[0,0];by[x.t][0]+=ok;by[x.t][1]++;d+=ok;bos+=r.sel===null;sn+=r.sn;
+if(!ok)rv+=`<div class="rv"><h2>${k+1}. ${x.p}</h2><div class="q">${x.q}</div><p>Doğru cevap:</p><div class="q">${T(x.o[x.a])}</div><p>${r.sel===null?'Verilen cevap: boş':'Verilen cevap:'}</p>${r.sel===null?'':`<div class="q">${T(x.o[r.sel])}</div>`}<p>${x.why}</p></div>`});
+app.innerHTML=`<h1>Sınav bitti, tebrikler!</h1><h2>Doğru: ${d} · Yanlış: ${list.length-d-bos} · Boş: ${bos}</h2><p>Toplam süre: ${Math.floor(sn/60)} dk ${sn%60} sn</p>${Object.entries(by).map(([k,v])=>`<p>${k}: ${v[0]} / ${v[1]}</p>`).join('')}<button class="n" id="again">Baştan başla</button>${rv}`;document.getElementById('again').onclick=menu;scrollTo(0,0)}
+menu();
+</script></body></html>
